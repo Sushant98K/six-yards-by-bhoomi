@@ -1,0 +1,71 @@
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-left">
+    <div class="nav-logo">
+      <img src="images/logo.png" alt="6 Yards by Bhoomi" />
+    </div>
+  </div>
+
+  <div class="nav-center">
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Featured Products</a>
+      <a href="#">About</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Cart & Hamburger always on top -->
+<div class="nav-actions">
+  <button class="cart-btn" id="cartBtn" aria-label="Cart">
+    <!-- SVG cart icon -->
+    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" width="24" height="24">
+      <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16 14h9.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 21 5H6.21L5.27 3H2v2h2l3.6 7.59-1.35 2.45C6.08 15.37 6.5 16 7.16 16H19v-2H7.42l.75-1.36z"/>
+    </svg>
+  </button>
+
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</div>
+
+<!-- Overlay -->
+<div class="menu-overlay" id="menuOverlay">
+  <div class="overlay-grid">
+    <div class="overlay-left">
+      <nav class="overlay-nav">
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Featured Products</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </nav>
+      
+      <div class="overlay-video">
+        <!-- Replace with your actual video -->
+        <video autoplay loop muted playsinline>
+          <source src="videos/promo.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      
+      <div class="overlay-logo">
+        <img src="images/logo.png" alt="6 Yards by Bhoomi" />
+      </div>
+    </div>
+
+    <div class="overlay-right">
+      <h1 class="overlay-brand">6 YARDS <span>by Bhoomi</span></h1>
+      <p class="overlay-tag">TRADITION DRAPED IN STYLE</p>
+      <div class="overlay-social">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</div>

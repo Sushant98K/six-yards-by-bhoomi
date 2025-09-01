@@ -1,0 +1,99 @@
+<!-- Modified index.html -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>6 Yards by Bhoomi</title>
+    <link rel="icon" href="favicon.ico" />
+    <link rel="stylesheet" href="https://use.typekit.net/lpe8txe.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      document.documentElement.className = "js";
+      var supportsCssVars = function () {
+        var e,
+          t = document.createElement("style");
+        return (
+          (t.innerHTML = "root: { --tmp-var: bold; }"),
+          document.head.appendChild(t),
+          (e = !!(
+            window.CSS &&
+            window.CSS.supports &&
+            window.CSS.supports("font-weight", "var(--tmp-var)")
+          )),
+          t.parentNode.removeChild(t),
+          e
+        );
+      };
+      supportsCssVars() ||
+        alert(
+          "Please view this demo in a modern browser that supports CSS Variables."
+        );
+    </script>
+  </head>
+  <body>
+    <div id="navbar-container"></div>
+
+    <div id="main">
+      <div id="page1">
+        <div class="content">
+          <img class="content__img" src="images/sadi1.webp" alt="Some image" />
+          <img class="content__img" src="images/sadi2.webp" alt="Some image" />
+          <img class="content__img" src="images/sadi3.webp" alt="Some image" />
+          <img class="content__img" src="images/sadi4.webp" alt="Some image" />
+          <img class="content__img" src="images/sadi5.webp" alt="Some image" />
+          <img class="content__img" src="images/sadi6.webp" alt="Some image" />
+          <img class="content__img" src="images/sadi7.webp" alt="Some image" />
+          <img class="content__img" src="images/sadi8.webp" alt="Some image" />
+          <img class="content__img" src="images/sadi9.webp" alt="Some image" />
+          <img class="content__img" src="images/sadi10.webp" alt="Some image" />
+          <h3 class="content__title">
+            WEAR THE TREND <br />
+            WITH BHOOMI
+          </h3>
+        </div>
+      </div>
+
+      <div id="page2">
+        <h1>
+          Sarees. <br />
+          Soul. Style.
+        </h1>
+        <div id="video-container">
+          <div id="play">PLAY</div>
+          <video autoplay loop muted src="videos/promo.mp4"></video>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      fetch("navbar.html")
+        .then((res) => res.text())
+        .then((data) => {
+          document.getElementById("navbar-container").innerHTML = data;
+
+          // Load CSS
+          const link = document.createElement("link");
+          link.rel = "stylesheet";
+          link.href = "navbar.css";
+          document.head.appendChild(link);
+
+          // Load JS after a short delay
+          setTimeout(() => {
+            const script = document.createElement("script");
+            script.src = "navbar.js";
+            document.body.appendChild(script);
+          }, 100);
+        });
+    </script>
+    <script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
+
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+      integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="script.js"></script>
+  </body>
+</html>
