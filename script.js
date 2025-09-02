@@ -1,4 +1,3 @@
-
 {
   // body element
   const body = document.body;
@@ -222,29 +221,71 @@
   }
 }
 
-
-  /***************************************/
-  /********** Page 1 Video Hover**********/
-
-var videocon = document.querySelector("#video-container");
-var playbtn = document.querySelector("#play");
-videocon.addEventListener("mouseenter", function () {
-  gsap.to(playbtn, {
-    opacity: 1,
-    scale: 1,
-  });
+/**************************************/
+/********** Locomotive Stuff **********/
+const scroll = new LocomotiveScroll({
+  el: document.querySelector("#main"),
+  smooth: true,
 });
 
-videocon.addEventListener("mouseleave", function () {
-  gsap.to(playbtn, {
-    opacity: 0,
-    scale: 0,
+/***************************************/
+/********** Page 1 Video Hover**********/
+
+function videoconAnimation() {
+  var videocon = document.querySelector("#video-container");
+  var playbtn = document.querySelector("#play");
+  videocon.addEventListener("mouseenter", function () {
+    gsap.to(playbtn, {
+      opacity: 1,
+      scale: 1,
+    });
   });
+
+  videocon.addEventListener("mouseleave", function () {
+    gsap.to(playbtn, {
+      opacity: 0,
+      scale: 0,
+    });
+  });
+
+  videocon.addEventListener("mousemove", function (dets) {
+    gsap.to(playbtn, {
+      left: dets.x - 80,
+      top: dets.y - 80,
+    });
+  });
+}
+
+videoconAnimation();
+
+gsap.from("#page2 h1", {
+  y: 100,
+  opacity: 0,
+  delay: 0.5,
+  duration: 0.9,
+  stagger: 0.3,
 });
 
-videocon.addEventListener("mousemove", function (dets) {
-  gsap.to(playbtn, {
-    left: dets.x-80,
-    top: dets.y-80
-  })
-})
+gsap.from("#page2 #video-container", {
+  scale: 0.9,
+  opacity: 0,
+  delay: 1.3,
+  duration: 0.5,
+});
+
+// Toggle between two images on click + rotate chevron without shifting center
+document.querySelectorAll("#page3 .toggle-btn").forEach((btn) => {
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const wrapper = btn.closest(".image-wrapper");
+    if (!wrapper) return;
+
+    const imgs = wrapper.querySelectorAll("img");
+    imgs.forEach((img) => {
+      img.classList.toggle("hidden");
+      img.classList.toggle("active");
+    });
+
+    btn.classList.toggle("is-active"); // rotates only the SVG, keeps button centered
+  });
+});

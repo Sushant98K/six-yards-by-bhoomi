@@ -7,6 +7,7 @@
     <title>6 Yards by Bhoomi</title>
     <link rel="icon" href="favicon.ico" />
     <link rel="stylesheet" href="https://use.typekit.net/lpe8txe.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.css">
     <link rel="stylesheet" href="styles.css" />
     <script>
       document.documentElement.className = "js";
@@ -35,7 +36,7 @@
     <div id="navbar-container"></div>
 
     <div id="main">
-      <div id="page1">
+      <!-- <div id="page1">
         <div class="content">
           <img class="content__img" src="images/sadi1.webp" alt="Some image" />
           <img class="content__img" src="images/sadi2.webp" alt="Some image" />
@@ -52,18 +53,107 @@
             WITH BHOOMI
           </h3>
         </div>
-      </div>
+      </div> -->
 
       <div id="page2">
-        <h1>
-          Sarees. <br />
-          Soul. Style.
+        <h1>Sarees.</h1>
+          <h1>Soul. Style.</h1>
         </h1>
         <div id="video-container">
-          <div id="play">PLAY</div>
           <video autoplay loop muted src="videos/promo.mp4"></video>
         </div>
       </div>
+    
+    <section id="page3">
+  <!-- Section Title -->
+  <!-- Header -->
+  <div id="p3header">
+    <h2 class="section-title">Featured Products</h2>
+  </div>
+  <div id="p3title">
+    <div class="left">Shop Local.</div>
+    <div class="right">Shine Global.</div>
+  </div>
+
+  <!-- Divider -->
+  <div class="divider"></div>
+
+
+  <!-- Products -->
+  <div class="products">
+    <!-- Product Item -->
+    <div class="elem">
+      <div class="image-wrapper">
+        <img src="images/sadi1.webp" alt="Saadi 1" class="active" data-scroll data-scroll-speed="1" />
+        <img src="images/sadi2.webp" alt="Saadi 1 alternate" class="hidden" data-scroll data-scroll-speed="1" />
+        <button class="toggle-btn" type="button" aria-label="Toggle product image">
+          <!-- Centered SVG Chevron -->
+          <svg class="chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="2.2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div class="info-mask">
+          <div class="product-name">Product One</div>
+          <div class="product-desc">Elegant design, crafted with care.</div>
+          <div class="product-price">$49.99</div>
+          <button class="cart-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Item -->
+    <div class="elem">
+      <div class="image-wrapper">
+        <img src="images/sadi3.webp" alt="Saadi 2" class="active" data-scroll data-scroll-speed="1" />
+        <img src="images/sadi4.webp" alt="Saadi 2 alternate" class="hidden" data-scroll data-scroll-speed="1" />
+        <button class="toggle-btn" type="button" aria-label="Toggle product image">
+          <!-- Centered SVG Chevron -->
+          <svg class="chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="2.2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div class="info-mask">
+          <div class="product-name">Product Two</div>
+          <div class="product-desc">Minimal, timeless, perfect fit.</div>
+          <div class="product-price">$69.99</div>
+          <button class="cart-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Item -->
+    <div class="elem">
+      <div class="image-wrapper">
+        <img src="images/sadi5.webp" alt="Sadi 3" class="active" data-scroll data-scroll-speed="1" />
+        <img src="images/product3b.jpg" alt="Sadi 3 alternate" class="hidden" data-scroll data-scroll-speed="1" />
+        <button class="toggle-btn" type="button" aria-label="Toggle product image">
+          <!-- Centered SVG Chevron -->
+          <svg class="chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="2.2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div class="info-mask">
+          <div class="product-name">Product Three</div>
+          <div class="product-desc">Crafted for comfort & durability.</div>
+          <div class="product-price">$89.99</div>
+          <button class="cart-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+    <div id="page4">asdw</div>
+
+    
     </div>
 
     <script>
@@ -86,8 +176,9 @@
           }, 100);
         });
     </script>
-    <script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
+    <!-- <script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script> -->
 
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.js"></script>
     <script
       src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
       integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="

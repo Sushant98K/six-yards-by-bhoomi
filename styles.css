@@ -16,9 +16,9 @@
   font-family: "Gilroy-Regular";
 }
 
-*::selection{
+*::selection {
   color: #fff;
-  background-color: #b8860b;
+  background-color: black;
 }
 
 html,
@@ -116,7 +116,7 @@ a:focus {
 
 .content__img {
   max-width: var(--img-maxwidth);
-  position: absolute; /* Changed from fixed to absolute */
+  position: absolute;
   top: 0;
   left: 0;
   opacity: 0;
@@ -208,49 +208,16 @@ a:focus {
   color: transparent;
   pointer-events: none;
 }
-
 /* ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
-/* Section */
+/* Page 2 Section */
 /* ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
-
-/* .hero_content {
-  z-index: 1000;
-}
-
-#page2 {
-  min-height: 100vh;
-  position: relative;
-  padding: 0;
-  width: 100%;
-}
-
-.hero_content h1 {
-  font-size: 15vw;
-  text-transform: uppercase;
-  line-height: 14vw;
-  letter-spacing: -8px;
-}
-
-#image-container {
-  height: 100vh;
-  width: 100%;
-  padding-left: 20px;
-  overflow: hidden;
-}
-
-#image-container img {
-  width: 100%;
-  height: 100vh;
-  object-fit: cover;
-} */
-
 
 #page2 {
   min-height: 100vh;
   position: relative;
   width: 100%;
   padding: 0 2vw;
-  padding-top: 10vh;
+  padding-top: 20vh;
 }
 
 #page2 h1 {
@@ -275,16 +242,310 @@ a:focus {
   object-fit: cover;
 }
 
-#video-container #play {
-  position: fixed;  
-  padding: 3vw 2.3vw;
-  background-color: black;
-  color: #fff;
-  font-size: 1.3vw;
-  text-transform: uppercase;
-  font-family: futura;
-  border-radius: 50%;
-  opacity: 0;      
-  scale: 0;
+@media (max-width: 600px) {
+  #page2 {
+    min-height: 70vh;
+    padding: 0 3vw;
+    padding-top: 25vh;
+  }
+  #page2 h1 {
+    font-size: 15vw;
+    line-height: 14vw;
+    letter-spacing: -3px;
+  }
+  #video-container {
+    height: 25vh;
+    position: relative;
+  }
 }
 
+/* ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+/* Page 3 Section - Responsive */
+/* ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+#page3 {
+  min-height: 100vh; 
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 3vw 2vw;
+}
+
+/* Section heading */
+#p3header {
+  width: 100%;
+  margin-bottom: 1vw;
+  text-align: center;
+}
+
+#p3header .section-title {
+  font-family: futura, sans-serif;
+  font-size: 4vw;
+  font-weight: bold;
+  margin-bottom: 0.5vw;
+}
+
+#p3title {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-family: futura, sans-serif;
+  font-size: 1.2vw;
+  font-weight: 500;
+  margin-bottom: 0.5vw;
+}
+
+#page3 .divider {
+  width: 100%;
+  height: 1px;
+  background-color: black;
+  margin-bottom: 1vw;
+}
+
+/* === Product images wrapper === */
+#page3 .products {
+  display: flex;
+  justify-content: space-between;
+  gap: 2vw;
+  flex: 1;
+}
+
+#page3 .elem {
+  flex: 1;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Two images */
+#page3 .image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+#page3 .image-wrapper img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.4s ease;
+  scale: 1.3;
+}
+
+#page3 .image-wrapper img.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#page3 .image-wrapper img.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+/* Toggle button — reworked for perfect centering */
+#page3 .toggle-btn {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);     /* keeps the button centered horizontally */
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  z-index: 3;
+  display: grid;                   /* grid centers the icon */
+  place-items: center;             /* centers SVG perfectly */
+  padding: 0;
+  line-height: 1;
+  transition: background 0.3s ease;
+}
+
+#page3 .toggle-btn .chev {
+  width: 18px;
+  height: 18px;
+  display: block;                  /* removes inline svg whitespace quirks */
+  transition: transform 0.3s ease; /* rotates smoothly when active */
+}
+
+#page3 .toggle-btn:hover {
+  background: #222;
+}
+
+/* rotate the chevron without affecting centering */
+#page3 .toggle-btn.is-active .chev {
+  transform: rotate(180deg);
+}
+
+/* Info overlay */
+#page3 .info-mask {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 1rem;
+  min-height: 35%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0));
+  color: #fff;
+  text-align: center;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+#page3 .product-name {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 0.3rem;
+  color: var(--gold);
+}
+
+#page3 .product-desc {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+#page3 .product-price {
+  font-size: 1rem;
+  font-weight: bold;
+  margin-bottom: 0.8rem;
+  color: var(--color-link);
+}
+
+/* Add to Cart button */
+#page3 .cart-btn {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: futura, sans-serif;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+/* Shine effect on hover */
+#page3 .cart-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75px;
+  width: 50px;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 0) 80%
+  );
+  transform: skewX(-25deg);
+}
+
+#page3 .cart-btn:hover::after {
+  animation: shine 0.7s forwards;
+}
+
+@keyframes shine {
+  0% { left: -75px; }
+  100% { left: 120%; }
+}
+
+#page3 .cart-btn:hover {
+  transform: translateY(-2px);
+  background: #111;
+}
+
+/* Tablet styles */
+@media (max-width: 1024px) {
+  #page3 {
+    padding: 4vw 3vw;
+  }
+  #p3header .section-title {
+    font-size: 5vw;
+  }
+  #p3title {
+    font-size: 2vw;
+  }
+}
+
+/* Mobile structure */
+@media (max-width: 768px) {
+  #page3 {
+    padding: 6vw 4vw;
+    min-height: auto;
+  }
+
+  #p3header {
+    margin-bottom: 3vw;
+  }
+
+  #p3header .section-title {
+    font-size: 7vw;
+    margin-bottom: 2vw;
+  }
+
+  /* Keep Shop Local / Shine Global side by side */
+  #p3title {
+    font-size: 3vw;
+    margin-bottom: 2vw;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  #page3 .divider {
+    margin-bottom: 3vw;
+  }
+
+  #page3 .products {
+    flex-direction: column;
+    gap: 5vw;
+  }
+
+  #page3 .elem {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  #page3 {
+    padding: 8vw 5vw;
+  }
+
+  #p3header .section-title {
+    font-size: 9vw;
+  }
+
+  #p3title {
+    font-size: 4vw;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+
+
+
+
+/* ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+/* Page 4 Section - Responsive */
+/* ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+
+#page4{
+  height: 100vh;
+  width: 100%;
+}
