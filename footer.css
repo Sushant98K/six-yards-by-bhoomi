@@ -1,16 +1,6 @@
-/* Import your custom fonts */
-@import url(https://db.onlinewebfonts.com/c/1dc8ecd8056a5ea7aa7de1db42b5b639?family=Gilroy-Regular);
-
-@font-face {
-  font-family: "futura";
-  src: url("fonts/Futura-Bold.ttf") format("truetype");
-  font-weight: bold;
-  font-style: normal;
-}
-
-/* Footer Styles */
 .footer {
-  background: linear-gradient(to bottom, #5c1a1b 0%, #3d0f10 100%);
+  /* background: linear-gradient(to bottom, #5c1a1b 0%, #3d0f10 100%); */
+  background-color: black;
   color: #f8f5f0;
   padding: 3rem 0 1.5rem;
   position: relative;
@@ -22,8 +12,8 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-family: "futura", sans-serif;
-  font-size: 7vw;
+  font-family: futura, sans-serif;
+  font-size: 8vw;
   font-weight: bold;
   color: transparent;
   -webkit-text-stroke: 1px rgba(230, 179, 37, 0.2);
@@ -51,9 +41,11 @@
 .saree-drape {
   width: 3px;
   height: 30px;
-  background: linear-gradient(to top, #5c1a1b 0%, #e6b325 100%);
+  background: linear-gradient(to top, #e6b325 0%, #f8c531 100%);
   border-radius: 0 0 2px 2px;
   transform-origin: top center;
+  position: absolute;
+  bottom: 0;
 }
 
 .footer__container {
@@ -79,9 +71,8 @@
 }
 
 .footer__logo img {
-  width: 100%;
-  height: auto;
-  filter: brightness(0) invert(1);
+  height: 160px;
+  transform: translate(0, -20%);
 }
 
 .footer__section-title {
@@ -214,7 +205,6 @@
   cursor: pointer;
   transition: all 0.3s ease;
   font-size: 0.9rem;
-  font-family: "futura", sans-serif;
 }
 
 .footer__newsletter-button:hover {
@@ -262,13 +252,12 @@
   margin-right: 8px;
 }
 
-/* Back to Top Button */
 #backToTopBtn {
   display: none;
   position: fixed;
   bottom: 40px;
   right: 30px;
-  z-index: 9999;
+  z-index: 99;
   width: 50px;
   height: 50px;
   border: none;
@@ -276,8 +265,7 @@
   background-color: #e6b325;
   cursor: pointer;
   border-radius: 50%;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3), 0 0 20px rgba(230, 179, 37, 0.4),
-    0 0 40px rgba(230, 179, 37, 0.2);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3), 0 0 20px rgba(207, 136, 28, 0.4), 0 0 40px rgba(207, 136, 28, 0.2);
   transition: all 0.3s ease-in-out;
   align-items: center;
   justify-content: center;
@@ -286,14 +274,7 @@
 
 #backToTopBtn:hover {
   transform: scale(1.1);
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4), 0 0 30px rgba(230, 179, 37, 0.6),
-    0 0 60px rgba(230, 179, 37, 0.3);
-  background-color: #f8c531;
-}
-
-#backToTopBtn i {
-  color: #5c1a1b;
-  font-size: 20px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4), 0 0 30px rgba(207, 136, 28, 0.6), 0 0 60px rgba(207, 136, 28, 0.3);
 }
 
 /* Animation for saree drapes */
@@ -314,22 +295,6 @@
   animation: sway 4s infinite ease-in-out;
 }
 
-.saree-drape:nth-child(2) {
-  animation-delay: 0.5s;
-}
-
-.saree-drape:nth-child(3) {
-  animation-delay: 1s;
-}
-
-.saree-drape:nth-child(4) {
-  animation-delay: 1.5s;
-}
-
-.saree-drape:nth-child(5) {
-  animation-delay: 2s;
-}
-
 /* Responsive Styles */
 @media (max-width: 992px) {
   .footer__container {
@@ -338,7 +303,7 @@
   }
 
   .footer__background-text {
-    font-size: 9vw;
+    display: none;
   }
 }
 
@@ -348,19 +313,14 @@
     gap: 2rem;
   }
 
-  .footer__background-text {
-    font-size: 11vw;
-    letter-spacing: 2px;
-  }
-
   #backToTopBtn {
     width: 44px;
     height: 44px;
     bottom: 20px;
     right: 20px;
   }
-
-  #backToTopBtn i {
-    font-size: 18px;
+  
+  .saree-drape {
+    display: none;
   }
 }

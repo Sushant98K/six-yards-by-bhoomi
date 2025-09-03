@@ -376,12 +376,12 @@ a:focus {
   z-index: 1;
 }
 
-/* Toggle button — */
+/* Toggle button — reworked for perfect centering */
 #page3 .toggle-btn {
   position: absolute;
   top: 8px;
   left: 50%;
-  transform: translateX(-50%); 
+  transform: translateX(-50%); /* keeps the button centered horizontally */
   background: #000;
   color: #fff;
   border: none;
@@ -390,8 +390,8 @@ a:focus {
   height: 40px;
   cursor: pointer;
   z-index: 3;
-  display: grid; 
-  place-items: center; 
+  display: grid; /* grid centers the icon */
+  place-items: center; /* centers SVG perfectly */
   padding: 0;
   line-height: 1;
   transition: background 0.3s ease;
@@ -400,8 +400,8 @@ a:focus {
 #page3 .toggle-btn .chev {
   width: 18px;
   height: 18px;
-  display: block; 
-  transition: transform 0.3s ease; 
+  display: block; /* removes inline svg whitespace quirks */
+  transition: transform 0.3s ease; /* rotates smoothly when active */
 }
 
 #page3 .toggle-btn:hover {

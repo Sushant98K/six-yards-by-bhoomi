@@ -195,11 +195,10 @@
 
 
 
+    <div id="footer-container"></div>
+
     
-    
-  </div>
-  
-  <div id="footer-container"></div>
+    </div>
 
     <script>
       fetch("navbar.html")
@@ -221,32 +220,31 @@
           }, 100);
         });
         
-        // Load Footer
-    fetch("footer.html")
+        fetch("footer.html")
         .then((res) => res.text())
         .then((data) => {
-            document.getElementById("footer-container").innerHTML = data;
+          document.getElementById("footer-container").innerHTML = data;
 
-            // Load CSS
-            const footerCSS = document.createElement("link");
-            footerCSS.rel = "stylesheet";
-            footerCSS.href = "footer.css";
-            document.head.appendChild(footerCSS);
+          // Load Footer CSS
+          const footerCSS = document.createElement("link");
+          footerCSS.rel = "stylesheet";
+          footerCSS.href = "footer.css";
+          document.head.appendChild(footerCSS);
 
-            // Load JS after the footer is rendered
-            setTimeout(() => {
-                const footerJS = document.createElement("script");
-                footerJS.src = "footer.js";
-                document.body.appendChild(footerJS);
-            }, 200); // Increased delay to ensure DOM is ready
+          // Load Footer JS after a short delay
+          setTimeout(() => {
+            const footerJS = document.createElement("script");
+            footerJS.src = "footer.js";
+            document.body.appendChild(footerJS);
+          }, 100);
         })
         .catch((error) => {
-            console.error("Error loading footer:", error);
+          console.error("Error loading footer:", error);
         });
     </script>
     <script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.js"></script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.js"></script> -->
     <script
       src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
       integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
