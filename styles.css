@@ -40,9 +40,37 @@ body {
 
   color: var(--color-text);
   background-color: var(--color-bg);
-  font-family: quiroh, sans-serif;
+  font-family: "Gilroy-Regular", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.cursor {
+  height: 20px;
+  width: 20px;
+  background-color: blanchedalmond;
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 999;
+  mix-blend-mode: difference;
+  will-change: transform;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: futura, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+  .cursor {
+    display: none;
+  }
 }
 
 a {
@@ -263,7 +291,7 @@ a:focus {
 /* Page 3 Section - Responsive */
 /* ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
 #page3 {
-  min-height: 100vh; 
+  min-height: 100vh;
   width: 100%;
   position: relative;
   display: flex;
@@ -336,7 +364,6 @@ a:focus {
   height: 100%;
   object-fit: cover;
   transition: opacity 0.4s ease;
-  scale: 1.3;
 }
 
 #page3 .image-wrapper img.hidden {
@@ -349,12 +376,12 @@ a:focus {
   z-index: 1;
 }
 
-/* Toggle button — reworked for perfect centering */
+/* Toggle button — */
 #page3 .toggle-btn {
   position: absolute;
   top: 8px;
   left: 50%;
-  transform: translateX(-50%);     /* keeps the button centered horizontally */
+  transform: translateX(-50%); 
   background: #000;
   color: #fff;
   border: none;
@@ -363,8 +390,8 @@ a:focus {
   height: 40px;
   cursor: pointer;
   z-index: 3;
-  display: grid;                   /* grid centers the icon */
-  place-items: center;             /* centers SVG perfectly */
+  display: grid; 
+  place-items: center; 
   padding: 0;
   line-height: 1;
   transition: background 0.3s ease;
@@ -373,8 +400,8 @@ a:focus {
 #page3 .toggle-btn .chev {
   width: 18px;
   height: 18px;
-  display: block;                  /* removes inline svg whitespace quirks */
-  transition: transform 0.3s ease; /* rotates smoothly when active */
+  display: block; 
+  transition: transform 0.3s ease; 
 }
 
 #page3 .toggle-btn:hover {
@@ -458,8 +485,12 @@ a:focus {
 }
 
 @keyframes shine {
-  0% { left: -75px; }
-  100% { left: 120%; }
+  0% {
+    left: -75px;
+  }
+  100% {
+    left: 120%;
+  }
 }
 
 #page3 .cart-btn:hover {
@@ -537,15 +568,19 @@ a:focus {
   }
 }
 
-
-
-
-
 /* ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
 /* Page 4 Section - Responsive */
 /* ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
 
-#page4{
-  height: 100vh;
+#page4 {
+  min-height: 100vh;
   width: 100%;
+}
+
+#page4 .section-title {
+  text-align: center;
+  font-family: futura, sans;
+  font-size: 4vw;
+  font-weight: bold;
+  margin-bottom: 0.5vw;
 }

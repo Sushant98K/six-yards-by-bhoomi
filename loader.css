@@ -1,0 +1,259 @@
+.loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f8f5f0 0%, #f1e8d8 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1.2s cubic-bezier(0.65, 0, 0.35, 1), visibility 1.2s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader__container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 500px;
+            padding: 0 20px;
+        }
+
+        .loader__logo {
+            width: 220px;
+            height: 220px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            opacity: 0;
+            animation: fadeInScale 1.5s ease-out .5s forwards;
+        }
+
+        .loader__logo img {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 5px 15px rgba(92, 26, 27, 0.2));
+        }
+
+        .loader__text {
+            font-size: 26px;
+            margin-bottom: 40px;
+            text-align: center;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            opacity: 0;
+            animation: fadeIn 1.2s ease-out .5s forwards;
+            color: #5c1a1b;
+            line-height: 1.4;
+        }
+
+        .loader__progress-container {
+            width: 100%;
+            height: 4px;
+            background-color: rgba(92, 26, 27, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .loader__progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #5c1a1b 0%, #e6b325 100%);
+            border-radius: 4px;
+            transition: width 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        .loader__progress-dots {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 40px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #e6b325;
+            opacity: 0.6;
+        }
+
+        .dot:nth-child(1) {
+            animation: dotPulse 1.5s infinite ease-in-out;
+        }
+
+        .dot:nth-child(2) {
+            animation: dotPulse 1.5s infinite ease-in-out 0.2s;
+        }
+
+        .dot:nth-child(3) {
+            animation: dotPulse 1.5s infinite ease-in-out 0.4s;
+        }
+
+        .loader__percentage {
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            color: #5c1a1b;
+        }
+
+        .loader__message {
+            position: absolute;
+            bottom: 40px;
+            font-size: 14px;
+            opacity: 0.8;
+            text-align: center;
+            padding: 0 20px;
+            max-width: 400px;
+            transition: opacity 0.3s ease;
+            color: #5c1a1b;
+            font-style: italic;
+        }
+
+        .loader__fabric {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .fabric-piece {
+            position: absolute;
+            background: linear-gradient(45deg, rgba(92, 26, 27, 0.03) 0%, rgba(230, 179, 37, 0.03) 100%);
+            border: 1px solid rgba(92, 26, 27, 0.1);
+            border-radius: 5px;
+        }
+
+        .saree-drape {
+            position: absolute;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to top, #5c1a1b, #e6b325);
+            border-radius: 2px;
+            transform-origin: bottom center;
+            animation: sareeWave 3s infinite ease-in-out;
+            opacity: 0.7;
+        }
+
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes dotPulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        @keyframes sareeWave {
+            0%, 100% {
+                transform: scaleY(1) rotate(0deg);
+                opacity: 0.7;
+            }
+            25% {
+                transform: scaleY(1.3) rotate(3deg);
+                opacity: 0.9;
+            }
+            50% {
+                transform: scaleY(0.9) rotate(-3deg);
+                opacity: 0.8;
+            }
+            75% {
+                transform: scaleY(1.2) rotate(2deg);
+                opacity: 0.9;
+            }
+        }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .loader__logo {
+                width: 180px;
+                height: 180px;
+                margin-bottom: 25px;
+            }
+
+            .loader__text {
+                font-size: 22px;
+                margin-bottom: 35px;
+            }
+
+            .loader__progress-container {
+                margin-bottom: 20px;
+            }
+
+            .loader__message {
+                bottom: 30px;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .loader__logo {
+                width: 150px;
+                height: 150px;
+                margin-bottom: 20px;
+            }
+
+            .loader__text {
+                font-size: 20px;
+                margin-bottom: 30px;
+                padding: 0 15px;
+            }
+
+            .loader__progress-container {
+                height: 3px;
+                margin-bottom: 18px;
+            }
+
+            .loader__progress-dots {
+                margin-bottom: 30px;
+            }
+
+            .loader__percentage {
+                font-size: 14px;
+            }
+
+            .loader__message {
+                bottom: 25px;
+                font-size: 12px;
+            }
+        }

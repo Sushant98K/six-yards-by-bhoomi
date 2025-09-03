@@ -8,7 +8,9 @@
     <link rel="icon" href="favicon.ico" />
     <link rel="stylesheet" href="https://use.typekit.net/lpe8txe.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="loader.css">
     <script>
       document.documentElement.className = "js";
       var supportsCssVars = function () {
@@ -34,6 +36,41 @@
   </head>
   <body>
     <div id="navbar-container"></div>
+
+   <div class="loader">
+        <div class="loader__fabric" id="fabricContainer"></div>
+        
+        <div class="loader__container">
+            <div class="loader__logo">
+                <img src="https://placehold.co/220x220/ffffff/5c1a1b?text=6+Yards+Logo&font=playfair-display" alt="6 Yards by Bhoomi" id="logoImage">
+            </div>
+            
+            <div class="loader__text">Weaving Tradition with Contemporary Elegance</div>
+            
+            <div class="loader__progress-container">
+                <div class="loader__progress-bar" id="progressBar"></div>
+            </div>
+            
+            <div class="loader__progress-dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+            
+            <div class="loader__percentage" id="percentage">0%</div>
+        </div>
+        
+        <div class="loader__message" id="loadingMessage">Initializing</div>
+        
+        <!-- Saree drape elements -->
+        <div class="saree-drape" style="left: 15%; height: 40px; animation-delay: 0s;"></div>
+        <div class="saree-drape" style="left: 30%; height: 60px; animation-delay: 0.4s;"></div>
+        <div class="saree-drape" style="left: 50%; height: 80px; animation-delay: 0.8s;"></div>
+        <div class="saree-drape" style="left: 70%; height: 60px; animation-delay: 1.2s;"></div>
+        <div class="saree-drape" style="left: 85%; height: 40px; animation-delay: 1.6s;"></div>
+    </div>
+
+    <div class="cursor"></div>
 
     <div id="main">
       <!-- <div id="page1">
@@ -84,8 +121,8 @@
     <!-- Product Item -->
     <div class="elem">
       <div class="image-wrapper">
-        <img src="images/sadi1.webp" alt="Saadi 1" class="active" data-scroll data-scroll-speed="1" />
-        <img src="images/sadi2.webp" alt="Saadi 1 alternate" class="hidden" data-scroll data-scroll-speed="1" />
+        <img src="images/sadi1.webp" alt="Saadi 1" class="active"  />
+        <img src="images/sadi2.webp" alt="Saadi 1 alternate" class="hidden"  />
         <button class="toggle-btn" type="button" aria-label="Toggle product image">
           <!-- Centered SVG Chevron -->
           <svg class="chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
@@ -106,8 +143,8 @@
     <!-- Product Item -->
     <div class="elem">
       <div class="image-wrapper">
-        <img src="images/sadi3.webp" alt="Saadi 2" class="active" data-scroll data-scroll-speed="1" />
-        <img src="images/sadi4.webp" alt="Saadi 2 alternate" class="hidden" data-scroll data-scroll-speed="1" />
+        <img src="images/sadi3.webp" alt="Saadi 2" class="active"  />
+        <img src="images/sadi4.webp" alt="Saadi 2 alternate" class="hidden"  />
         <button class="toggle-btn" type="button" aria-label="Toggle product image">
           <!-- Centered SVG Chevron -->
           <svg class="chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
@@ -128,8 +165,8 @@
     <!-- Product Item -->
     <div class="elem">
       <div class="image-wrapper">
-        <img src="images/sadi5.webp" alt="Sadi 3" class="active" data-scroll data-scroll-speed="1" />
-        <img src="images/product3b.jpg" alt="Sadi 3 alternate" class="hidden" data-scroll data-scroll-speed="1" />
+        <img src="images/sadi5.webp" alt="Sadi 3" class="active"  />
+        <img src="images/sadi6.webp" alt="Sadi 3 alternate" class="hidden"  />
         <button class="toggle-btn" type="button" aria-label="Toggle product image">
           <!-- Centered SVG Chevron -->
           <svg class="chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
@@ -151,10 +188,18 @@
 
 
 
-    <div id="page4">asdw</div>
+    <div id="page4">
+      <div class="section-title">Collections</div>
+    </div>
+
+
+
 
     
-    </div>
+    
+  </div>
+  
+  <div id="footer-container"></div>
 
     <script>
       fetch("navbar.html")
@@ -175,8 +220,31 @@
             document.body.appendChild(script);
           }, 100);
         });
+        
+        // Load Footer
+    fetch("footer.html")
+        .then((res) => res.text())
+        .then((data) => {
+            document.getElementById("footer-container").innerHTML = data;
+
+            // Load CSS
+            const footerCSS = document.createElement("link");
+            footerCSS.rel = "stylesheet";
+            footerCSS.href = "footer.css";
+            document.head.appendChild(footerCSS);
+
+            // Load JS after the footer is rendered
+            setTimeout(() => {
+                const footerJS = document.createElement("script");
+                footerJS.src = "footer.js";
+                document.body.appendChild(footerJS);
+            }, 200); // Increased delay to ensure DOM is ready
+        })
+        .catch((error) => {
+            console.error("Error loading footer:", error);
+        });
     </script>
-    <!-- <script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script> -->
+    <script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.js"></script>
     <script
@@ -186,5 +254,6 @@
       referrerpolicy="no-referrer"
     ></script>
     <script src="script.js"></script>
+    <script src="loader.js"></script>
   </body>
 </html>

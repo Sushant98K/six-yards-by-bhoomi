@@ -201,6 +201,12 @@
     }
   }
 
+  /**********************************/
+  /********** Loader stuff **********/
+
+
+  
+
   /***********************************/
   /********** Preload stuff **********/
 
@@ -227,36 +233,54 @@ const scroll = new LocomotiveScroll({
   el: document.querySelector("#main"),
   smooth: true,
 });
+/**********************************/
+/********** Cursor Stuff **********/
+// document.addEventListener("mousemove", function (dets) {
+//   gsap.to("#cursor", {
+//     left: dets.x,
+//     top: dets.y,
+//   });
+// });
+
+
+
+var crsr = document.querySelector(".cursor")
+var main = document.querySelector("#main")
+
+main.addEventListener("mousemove", function (dets) {
+  let cursorSize = crsr.offsetWidth / 2; // 150 / 2 = 75
+  gsap.to(crsr, {
+    x: dets.x - cursorSize,
+    y: dets.y - cursorSize,
+    duration: 0.2,
+    ease: "power2.out",
+  });
+});
+
+// Hide cursor when leaving main
+main.addEventListener("mouseleave", function () {
+  gsap.to(crsr, {
+    scale: 0,
+    duration: 0.3,
+    ease: "power2.out",
+  });
+});
+
+// Restore cursor when entering main
+main.addEventListener("mouseenter", function () {
+  gsap.to(crsr, {
+    scale: 1,
+    duration: 0.3,
+    ease: "power2.out",
+  });
+});
+
+
 
 /***************************************/
-/********** Page 1 Video Hover**********/
+/********** Page 2 Video Hover**********/
 
-function videoconAnimation() {
-  var videocon = document.querySelector("#video-container");
-  var playbtn = document.querySelector("#play");
-  videocon.addEventListener("mouseenter", function () {
-    gsap.to(playbtn, {
-      opacity: 1,
-      scale: 1,
-    });
-  });
 
-  videocon.addEventListener("mouseleave", function () {
-    gsap.to(playbtn, {
-      opacity: 0,
-      scale: 0,
-    });
-  });
-
-  videocon.addEventListener("mousemove", function (dets) {
-    gsap.to(playbtn, {
-      left: dets.x - 80,
-      top: dets.y - 80,
-    });
-  });
-}
-
-videoconAnimation();
 
 gsap.from("#page2 h1", {
   y: 100,
